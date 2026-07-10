@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kata Adjektif Tahun 4</title>
+
+  <style>
+    :root {
+      --green: #52b788;
+      --dark-green: #2d6a4f;
+      --light-green: #d8f3dc;
+      --yellow: #ffd166;
+      --orange: #f77f00;
+      --pink: #ffafcc;
+      --purple: #9d4edd;
+      --blue: #48cae4;
+      --white: #ffffff;
+      --shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+      background: linear-gradient(#d8f3dc, #fff9db);
+      color: #1b4332;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #52b788, #95d5b2);
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px #2d6a4f;
+    }
+
+    header p {
+      margin: 8px 0;
+      font-size: 1.1rem;
+    }
+
+    .bee {
+      position: absolute;
+      font-size: 2rem;
+      animation: flyBee 10s linear infinite;
+      top: 30px;
+      left: -80px;
+    }
+
+    .butterfly {
+      position: absolute;
+      font-size: 2rem;
+      animation: flyButterfly 12s linear infinite;
+      bottom: 25px;
+      right: -80px;
+    }
+
+    @keyframes flyBee {
+      0% { transform: translateX(-100px) translateY(0); }
+      50% { transform: translateX(60vw) translateY(30px); }
+      100% { transform: translateX(110vw) translateY(-10px); }
+    }
+
+    @keyframes flyButterfly {
+      0% { transform: translateX(100px) translateY(0); }
+      50% { transform: translateX(-60vw) translateY(-30px); }
+      100% { transform: translateX(-110vw) translateY(10px); }
+    }
+
+    nav {
+      background: #fff;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    nav button {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 25px;
+      background: var(--yellow);
+      color: #1b4332;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 0.95rem;
+    }
+
+    nav button:hover {
+      background: var(--orange);
+      color: white;
+      transform: scale(1.08);
+    }
+
+    .progress-container {
+      width: 100%;
+      background: #e9ecef;
+      height: 16px;
+    }
+
+    .progress-bar {
+      width: 10%;
+      height: 16px;
+      background: linear-gradient(90deg, #52b788, #ffd166);
+      transition: width 0.5s;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 25px;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 25px;
+      padding: 25px;
+      margin: 20px 0;
+      box-shadow: var(--shadow);
+      border: 4px solid #b7e4c7;
+    }
+
+    h2 {
+      color: var(--dark-green);
+      font-size: 2rem;
+    }
+
+    h3 {
+      color: #40916c;
+    }
+
+    .hero-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 25px;
+      background: #fff;
+      border: 5px solid #ffd166;
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      border: none;
+      padding: 12px 18px;
+      margin: 8px 5px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: scale(1.07);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: white;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: white;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #023047;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .mini-card {
+      background: #fff9db;
+      padding: 20px;
+      border-radius: 20px;
+      border: 3px dashed #ffd166;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-7px);
+      background: #d8f3dc;
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 25px;
+      border: 6px solid #95d5b2;
+      box-shadow: var(--shadow);
+      background: #000;
+    }
+
+    .video-box iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: none;
+      top: 0;
+      left: 0;
+    }
+
+    .quiz-option {
+      display: block;
+      background: #e9f5db;
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 15px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .quiz-option:hover {
+      background: #b7e4c7;
+    }
+
+    .quiz-option.selected {
+      border-color: #40916c;
+      background: #95d5b2;
+      font-weight: bold;
+    }
+
+    .result {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 15px;
+      background: #fff3bf;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 20px;
+      border: 3px solid #ffd166;
+    }
+
+    .drag-word {
+      background: #ffd166;
+      padding: 10px 14px;
+      border-radius: 20px;
+      cursor: grab;
+      font-weight: bold;
+      user-select: none;
+    }
+
+    .drop-zone {
+      min-height: 120px;
+      background: #f8fff8;
+      border: 3px dashed #52b788;
+      border-radius: 20px;
+      padding: 15px;
+      margin-top: 10px;
+    }
+
+    .drop-zone.hover {
+      background: #d8f3dc;
+    }
+
+    .click-word {
+      background: #fff;
+      border: 3px solid #90e0ef;
+      padding: 10px 14px;
+      margin: 6px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .click-word.correct {
+      background: #95d5b2;
+      border-color: #2d6a4f;
+    }
+
+    .click-word.wrong {
+      background: #ffccd5;
+      border-color: #d00000;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid #95d5b2;
+      font-size: 1rem;
+      width: 100%;
+      margin: 8px 0;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 90px;
+    }
+
+    .zep-wrapper {
+      position: relative;
+      width: 100%;
+      height: 650px;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 6px solid #95d5b2;
+      box-shadow: var(--shadow);
+      background: #ffffff;
+      margin-top: 16px;
+    }
+
+    .zep-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    footer {
+      background: var(--dark-green);
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: 30px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffd166;
+      color: #1b4332;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin: 4px;
+    }
+
+    @media(max-width: 650px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      main {
+        padding: 15px;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      nav button {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+      }
+
+      .zep-wrapper {
+        height: 500px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="bee">🐝</div>
+    <div class="butterfly">🦋</div>
+
+    <h1>🌼 Kata Adjektif Tahun 4 🌼</h1>
+    <p>Bahasa Melayu | GAPD1032</p>
+    <p>Disediakan oleh: <strong>Nur Afifah binti Che Norhisam</strong></p>
+    <p>Pensyarah: <strong>Dr. Nofazilah binti Mohd Sajat</strong></p>
+  </header>
+
+  <nav>
+    <button onclick="showPage('utama')">🏡 Utama</button>
+    <button onclick="showPage('doa')">🤲 Doa</button>
+    <button onclick="showPage('objektif')">🎯 Objektif</button>
+    <button onclick="showPage('nota')">📖 Nota</button>
+    <button onclick="showPage('video')">🎥 Video</button>
+    <button onclick="showPage('game')">🌸 Game</button>
+    <button onclick="showPage('kuiz')">📝 Kuiz</button>
+    <button onclick="showPage('zepquiz')">🎮 ZEP Quiz</button>
+    <button onclick="showPage('latihan')">✏️ Latihan</button>
+    <button onclick="showPage('penutup')">🌟 Penutup</button>
+  </nav>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <main>
+
+    <!-- UTAMA -->
+    <section id="utama" class="active">
+      <div class="card">
+        <h2>🏡 Selamat Datang ke Taman Kata Adjektif!</h2>
+        <p>
+          Hai murid-murid! Hari ini kita akan belajar tentang
+          <strong>kata adjektif</strong> dengan cara yang seronok.
+        </p>
+
+        <img src="garden-intro.gif" alt="Animasi Taman" class="hero-img">
+
+        <p>
+          Dalam taman pembelajaran ini, kamu akan membaca nota, menonton video,
+          bermain permainan, menjawab kuiz dan mencuba ZEP Quiz.
+        </p>
+
+        <button class="btn btn-green" onclick="speak('Selamat datang ke Taman Kata Adjektif. Mari belajar kata adjektif dengan seronok.')">
+          🔊 Dengar Ucapan
+        </button>
+
+        <button class="btn btn-orange" onclick="showPage('doa')">
+          Mula Belajar ➜
+        </button>
+      </div>
+    </section>
+
+    <!-- DOA -->
+    <section id="doa">
+      <div class="card">
+        <h2>🤲 Doa Sebelum Belajar</h2>
+
+        <p style="font-size:1.3rem; text-align:center;">
+          رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا
+        </p>
+
+        <p style="text-align:center;">
+          <strong>Maksud:</strong> Ya Allah, tambahkanlah ilmuku dan kurniakanlah aku kefahaman.
+        </p>
+
+        <button class="btn btn-purple" onclick="speak('Ya Allah, tambahkanlah ilmuku dan kurniakanlah aku kefahaman.')">
+          🔊 Dengar Maksud Doa
+        </button>
+      </div>
+
+      <div class="card">
+        <h2>🎥 Video Doa</h2>
+        <div class="video-box">
+          <iframe src="https://www.youtube.com/embed/W_DqwyyYTvY" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBJEKTIF -->
+    <section id="objektif">
+      <div class="card">
+        <h2>🎯 Objektif Pembelajaran</h2>
+        <p>Pada akhir pembelajaran, murid dapat:</p>
+
+        <div class="grid">
+          <div class="mini-card">
+            <h3>1. Mengenal Pasti</h3>
+            <p>Murid dapat mengenal pasti kata adjektif dalam ayat.</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>2. Menyatakan Jenis</h3>
+            <p>Murid dapat menyatakan jenis-jenis kata adjektif dengan betul.</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>3. Menggunakan Perkataan</h3>
+            <p>Murid dapat menggunakan kata adjektif dalam ayat mudah.</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>4. Menjawab Latihan</h3>
+            <p>Murid dapat menjawab kuiz dan latihan pengukuhan.</p>
+          </div>
+        </div>
+
+        <button class="btn btn-blue" onclick="speak('Objektif pembelajaran. Murid dapat mengenal pasti kata adjektif, menyatakan jenis kata adjektif, menggunakan kata adjektif dalam ayat dan menjawab latihan.')">
+          🔊 Dengar Objektif
+        </button>
+      </div>
+    </section>
+
+    <!-- NOTA -->
+    <section id="nota">
+      <div class="card">
+        <h2>📖 Apa itu Kata Adjektif?</h2>
+
+        <p>
+          <strong>Kata adjektif</strong> ialah perkataan yang menerangkan
+          sifat, keadaan, warna, ukuran, bentuk, waktu, jarak, cara, perasaan
+          dan pancaindera sesuatu kata nama.
+        </p>
+
+        <p>
+          Contoh:
+          <span class="badge">cantik</span>
+          <span class="badge">merah</span>
+          <span class="badge">besar</span>
+          <span class="badge">bulat</span>
+          <span class="badge">gembira</span>
+        </p>
+
+        <button class="btn btn-purple" onclick="speak('Kata adjektif ialah perkataan yang menerangkan sifat, keadaan, warna, ukuran, bentuk, waktu, jarak, cara, perasaan dan pancaindera sesuatu kata nama.')">
+          🔊 Dengar Nota
+        </button>
+      </div>
+
+      <div class="card">
+        <h2>🌈 Jenis-jenis Kata Adjektif</h2>
+
+        <div class="grid">
+          <div class="mini-card">
+            <h3>1. Sifat / Keadaan</h3>
+            <p>Contoh: baik, pandai, rajin, lemah</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>2. Warna</h3>
+            <p>Contoh: merah, biru, kuning, hijau</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>3. Ukuran</h3>
+            <p>Contoh: besar, kecil, panjang, pendek</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>4. Bentuk</h3>
+            <p>Contoh: bulat, leper, bujur, lonjong</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>5. Waktu</h3>
+            <p>Contoh: awal, lewat, segera, lama</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>6. Jarak</h3>
+            <p>Contoh: jauh, dekat, hampir, rapat</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>7. Cara</h3>
+            <p>Contoh: laju, perlahan, deras, cepat</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>8. Perasaan</h3>
+            <p>Contoh: sedih, gembira, takut, marah</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>9. Pancaindera</h3>
+            <p>Contoh: manis, masin, harum, bising</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section id="video">
+      <div class="card">
+        <h2>🎥 Video Pembelajaran Kata Adjektif</h2>
+        <p>Tonton video ini untuk memahami kata adjektif dengan lebih jelas.</p>
+
+        <div class="video-box">
+          <iframe src="https://www.youtube.com/embed/CnJoHZPHz5Y" allowfullscreen></iframe>
+        </div>
+
+        <button class="btn btn-green" onclick="speak('Sila tonton video pembelajaran ini dengan teliti sebelum menjawab kuiz.')">
+          🔊 Dengar Arahan
+        </button>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="game">
+      <div class="card">
+        <h2>🌸 Permainan 1: Seret dan Kelaskan Kata Adjektif</h2>
+        <p>Seret perkataan ke dalam kumpulan yang betul.</p>
+
+        <button class="btn btn-purple" onclick="speak('Seret perkataan ke dalam kumpulan kata adjektif yang betul.')">
+          🔊 Dengar Arahan
+        </button>
+
+        <div class="word-bank" id="wordBank">
+          <div class="drag-word" draggable="true" data-type="warna">merah</div>
+          <div class="drag-word" draggable="true" data-type="warna">biru</div>
+          <div class="drag-word" draggable="true" data-type="ukuran">besar</div>
+          <div class="drag-word" draggable="true" data-type="ukuran">kecil</div>
+          <div class="drag-word" draggable="true" data-type="bentuk">bulat</div>
+          <div class="drag-word" draggable="true" data-type="bentuk">bujur</div>
+          <div class="drag-word" draggable="true" data-type="perasaan">gembira</div>
+          <div class="drag-word" draggable="true" data-type="perasaan">sedih</div>
+          <div class="drag-word" draggable="true" data-type="cara">laju</div>
+          <div class="drag-word" draggable="true" data-type="cara">perlahan</div>
+          <div class="drag-word" draggable="true" data-type="jarak">jauh</div>
+          <div class="drag-word" draggable="true" data-type="jarak">dekat</div>
+          <div class="drag-word" draggable="true" data-type="waktu">awal</div>
+          <div class="drag-word" draggable="true" data-type="waktu">lewat</div>
+          <div class="drag-word" draggable="true" data-type="pancaindera">manis</div>
+          <div class="drag-word" draggable="true" data-type="pancaindera">harum</div>
+          <div class="drag-word" draggable="true" data-type="sifat">rajin</div>
+          <div class="drag-word" draggable="true" data-type="sifat">pandai</div>
+        </div>
+
+        <div class="grid">
+          <div class="mini-card">
+            <h3>Warna</h3>
+            <div class="drop-zone" data-accept="warna"></div>
+          </div>
+
+          <div class="mini-card">
+            <h3>Ukuran</h3>
+            <div class="drop-zone" data-accept="ukuran"></div>
+          </div>
+
+          <div class="mini-card">
+            <h3>Bentuk</h3>
+            <div class="drop-zone" data-accept="bentuk"></div>
+          </div>
+
+          <div class="mini-card">
+            <h3>Perasaan</h3>
+            <div class="drop-zone" data-accept="perasaan"></div>
+          </div>
+
+          <div class="mini-card">
+            <h3>Cara</h3>
+            <div class="drop-zone" data-accept="cara"></div>
+          </div>
+
+          <div class="mini-card">
+            <h3>Jarak</h3>
+            <div class="drop-zone" data-accept="jarak"></div>
+          </div>
+
+          <div class="mini-card">
+            <h3>Waktu</h3>
+            <div class="drop-zone" data-accept="waktu"></div>
+          </div>
+
+          <div class="mini-card">
+            <h3>Pancaindera</h3>
+            <div class="drop-zone" data-accept="pancaindera"></div>
+          </div>
+
+          <div class="mini-card">
+            <h3>Sifat / Keadaan</h3>
+            <div class="drop-zone" data-accept="sifat"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-green" onclick="checkDragGame()">Semak Jawapan</button>
+        <button class="btn btn-orange" onclick="resetDragGame()">Reset Game</button>
+        <div id="dragResult" class="result" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔍 Permainan 2: Cari Kata Adjektif</h2>
+        <p>Klik perkataan yang merupakan kata adjektif.</p>
+
+        <div id="wordClickArea">
+          <button class="click-word" data-adj="true">cantik</button>
+          <button class="click-word" data-adj="false">meja</button>
+          <button class="click-word" data-adj="true">besar</button>
+          <button class="click-word" data-adj="false">berlari</button>
+          <button class="click-word" data-adj="true">merah</button>
+          <button class="click-word" data-adj="true">gembira</button>
+          <button class="click-word" data-adj="false">sekolah</button>
+          <button class="click-word" data-adj="true">manis</button>
+          <button class="click-word" data-adj="false">makan</button>
+          <button class="click-word" data-adj="true">jauh</button>
+        </div>
+
+        <button class="btn btn-green" onclick="checkClickWords()">Semak Pilihan</button>
+        <button class="btn btn-orange" onclick="resetClickWords()">Reset</button>
+        <div id="clickResult" class="result" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- KUIZ -->
+    <section id="kuiz">
+      <div class="card">
+        <h2>📝 Kuiz Kata Adjektif</h2>
+        <p>Jawab semua soalan berikut. Pilih satu jawapan yang betul.</p>
+
+        <button class="btn btn-purple" onclick="speak('Jawab semua soalan kuiz kata adjektif. Pilih satu jawapan yang betul bagi setiap soalan.')">
+          🔊 Dengar Arahan
+        </button>
+
+        <div id="quizContainer"></div>
+
+        <button class="btn btn-green" onclick="submitQuiz()">Hantar Jawapan</button>
+        <button class="btn btn-orange" onclick="resetQuiz()">Cuba Lagi</button>
+
+        <div id="quizResult" class="result" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ZEP QUIZ -->
+    <section id="zepquiz">
+      <div class="card">
+        <h2>🎮 ZEP Quiz Kata Adjektif</h2>
+
+        <p>
+          Tahniah! Sekarang murid-murid boleh mencuba kuiz interaktif melalui
+          <strong>ZEP Quiz</strong>.
+        </p>
+
+        <p>
+          Jawab soalan dengan teliti dan cuba dapatkan markah terbaik.
+          Semoga berjaya!
+        </p>
+
+        <button class="btn btn-purple" onclick="speak('Mari bermain ZEP Quiz Kata Adjektif. Jawab soalan dengan teliti dan cuba dapatkan markah terbaik.')">
+          🔊 Dengar Arahan
+        </button>
+
+        <a class="btn btn-orange" href="https://quiz.zep.us/en/play/Gpe7ZR" target="_blank">
+          🚀 Buka ZEP Quiz
+        </a>
+      </div>
+
+      <div class="card">
+        <h2>🌐 Main ZEP Quiz di Sini</h2>
+
+        <p>
+          Jika paparan ZEP Quiz tidak keluar, klik butang
+          <strong>🚀 Buka ZEP Quiz</strong> di atas.
+        </p>
+
+        <div class="zep-wrapper">
+          <iframe 
+            src="https://quiz.zep.us/en/play/Gpe7ZR" 
+            title="ZEP Quiz Kata Adjektif"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATIHAN -->
+    <section id="latihan">
+      <div class="card">
+        <h2>✏️ Latihan Isi Tempat Kosong</h2>
+        <p>Pilih kata adjektif yang sesuai.</p>
+
+        <div>
+          <p>1. Baju adik berwarna __________.</p>
+          <select id="blank1">
+            <option value="">Pilih jawapan</option>
+            <option value="merah">merah</option>
+            <option value="meja">meja</option>
+            <option value="makan">makan</option>
+          </select>
+
+          <p>2. Ali berasa __________ kerana mendapat hadiah.</p>
+          <select id="blank2">
+            <option value="">Pilih jawapan</option>
+            <option value="gembira">gembira</option>
+            <option value="bola">bola</option>
+            <option value="tidur">tidur</option>
+          </select>
+
+          <p>3. Rumah datuk sangat __________.</p>
+          <select id="blank3">
+            <option value="">Pilih jawapan</option>
+            <option value="besar">besar</option>
+            <option value="kerusi">kerusi</option>
+            <option value="berlari">berlari</option>
+          </select>
+
+          <p>4. Kuih itu rasanya __________.</p>
+          <select id="blank4">
+            <option value="">Pilih jawapan</option>
+            <option value="manis">manis</option>
+            <option value="pensel">pensel</option>
+            <option value="menulis">menulis</option>
+          </select>
+
+          <p>5. Sekolah saya terletak __________ dari rumah.</p>
+          <select id="blank5">
+            <option value="">Pilih jawapan</option>
+            <option value="dekat">dekat</option>
+            <option value="buku">buku</option>
+            <option value="minum">minum</option>
+          </select>
+        </div>
+
+        <button class="btn btn-green" onclick="checkBlanks()">Semak Latihan</button>
+        <button class="btn btn-orange" onclick="resetBlanks()">Reset</button>
+
+        <div id="blankResult" class="result" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <h2>🧱 Bina Ayat Menggunakan Kata Adjektif</h2>
+
+        <p>
+          Bina satu ayat menggunakan sekurang-kurangnya satu kata adjektif.
+          Contoh: <strong>Bunga itu sangat cantik.</strong>
+        </p>
+
+        <textarea id="sentenceInput" placeholder="Tulis ayat kamu di sini..."></textarea>
+
+        <button class="btn btn-green" onclick="checkSentence()">Semak Ayat</button>
+        <button class="btn btn-orange" onclick="document.getElementById('sentenceInput').value=''; document.getElementById('sentenceResult').style.display='none';">Padam</button>
+
+        <div id="sentenceResult" class="result" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- PENUTUP -->
+    <section id="penutup">
+      <div class="card">
+        <h2>🌟 Tahniah!</h2>
+
+        <p>
+          Kamu telah berjaya meneroka pembelajaran
+          <strong>Kata Adjektif Tahun 4</strong>.
+        </p>
+
+        <p>
+          Ingat ya, kata adjektif digunakan untuk menerangkan keadaan atau sifat
+          sesuatu benda, orang, haiwan, tempat dan perkara.
+        </p>
+
+        <div class="grid">
+          <div class="mini-card">
+            <h3>🌈 Warna</h3>
+            <p>merah, biru, kuning</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>😊 Perasaan</h3>
+            <p>gembira, sedih, takut</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>📏 Ukuran</h3>
+            <p>besar, kecil, panjang</p>
+          </div>
+
+          <div class="mini-card">
+            <h3>👃 Pancaindera</h3>
+            <p>manis, harum, bising</p>
+          </div>
+        </div>
+
+        <button class="btn btn-purple" onclick="speak('Tahniah. Kamu telah berjaya mempelajari kata adjektif. Teruskan usaha dan rajin belajar.')">
+          🔊 Dengar Ucapan Tahniah
+        </button>
+
+        <button class="btn btn-orange" onclick="showPage('utama')">
+          Kembali ke Halaman Utama
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>🌼 Laman Pembelajaran Interaktif Kata Adjektif Tahun 4 🌼</p>
+    <p>GAPD1032 | Nur Afifah binti Che Norhisam</p>
+  </footer>
+
+  <script>
+    const pages = [
+      'utama',
+      'doa',
+      'objektif',
+      'nota',
+      'video',
+      'game',
+      'kuiz',
+      'zepquiz',
+      'latihan',
+      'penutup'
+    ];
+
+    const totalPages = 10;
+
+    function showPage(pageId) {
+      document.querySelectorAll('section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      document.getElementById(pageId).classList.add('active');
+
+      const index = pages.indexOf(pageId) + 1;
+      const progress = (index / totalPages) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ms-MY';
+        utterance.rate = 0.9;
+        speechSynthesis.speak(utterance);
+      } else {
+        alert('Maaf, pelayar ini tidak menyokong fungsi suara.');
+      }
+    }
+
+    /* KUIZ */
+    const quizQuestions = [
+      {
+        q: "1. Apakah maksud kata adjektif?",
+        options: ["Perkataan yang menunjukkan perbuatan", "Perkataan yang menerangkan sifat atau keadaan", "Perkataan yang menunjukkan nama tempat"],
+        answer: 1
+      },
+      {
+        q: "2. Pilih kata adjektif warna.",
+        options: ["merah", "makan", "buku"],
+        answer: 0
+      },
+      {
+        q: "3. Ayat manakah mengandungi kata adjektif?",
+        options: ["Ali membaca buku.", "Bunga itu cantik.", "Ibu memasak nasi."],
+        answer: 1
+      },
+      {
+        q: "4. Perkataan 'besar' ialah kata adjektif jenis apa?",
+        options: ["Warna", "Ukuran", "Perasaan"],
+        answer: 1
+      },
+      {
+        q: "5. Pilih kata adjektif perasaan.",
+        options: ["sedih", "meja", "lari"],
+        answer: 0
+      },
+      {
+        q: "6. Pilih kata adjektif bentuk.",
+        options: ["bulat", "biru", "jauh"],
+        answer: 0
+      },
+      {
+        q: "7. 'Manis' ialah kata adjektif jenis apa?",
+        options: ["Pancaindera", "Jarak", "Waktu"],
+        answer: 0
+      },
+      {
+        q: "8. Pilih kata adjektif jarak.",
+        options: ["dekat", "cantik", "perlahan"],
+        answer: 0
+      },
+      {
+        q: "9. Pilih kata adjektif cara.",
+        options: ["laju", "kuning", "sedih"],
+        answer: 0
+      },
+      {
+        q: "10. 'Awal' ialah kata adjektif jenis apa?",
+        options: ["Waktu", "Warna", "Ukuran"],
+        answer: 0
+      },
+      {
+        q: "11. Ayat: Air sirap itu sangat manis. Kata adjektif ialah...",
+        options: ["air", "sirap", "manis"],
+        answer: 2
+      },
+      {
+        q: "12. Pilih kata adjektif sifat.",
+        options: ["rajin", "sekolah", "menyanyi"],
+        answer: 0
+      },
+      {
+        q: "13. Kata adjektif dalam ayat 'Kucing itu comel' ialah...",
+        options: ["kucing", "itu", "comel"],
+        answer: 2
+      },
+      {
+        q: "14. Pilih pasangan yang betul.",
+        options: ["Merah - ukuran", "Gembira - perasaan", "Bulat - waktu"],
+        answer: 1
+      },
+      {
+        q: "15. 'Harum' berkaitan dengan deria...",
+        options: ["bau", "lihat", "dengar"],
+        answer: 0
+      },
+      {
+        q: "16. Pilih kata adjektif ukuran.",
+        options: ["pendek", "marah", "hijau"],
+        answer: 0
+      },
+      {
+        q: "17. Kata adjektif warna dalam ayat 'Kereta biru itu laju' ialah...",
+        options: ["kereta", "biru", "laju"],
+        answer: 1
+      },
+      {
+        q: "18. Kata adjektif cara dalam ayat 'Bas itu bergerak perlahan' ialah...",
+        options: ["bas", "bergerak", "perlahan"],
+        answer: 2
+      },
+      {
+        q: "19. Pilih kata yang bukan kata adjektif.",
+        options: ["cantik", "buku", "tinggi"],
+        answer: 1
+      },
+      {
+        q: "20. Kata adjektif dalam ayat 'Adik berasa takut' ialah...",
+        options: ["adik", "berasa", "takut"],
+        answer: 2
+      }
+    ];
+
+    function loadQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      quizQuestions.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'mini-card';
+        div.style.margin = '15px 0';
+
+        let html = `<h3>${item.q}</h3>`;
+
+        item.options.forEach((option, optIndex) => {
+          html += `
+            <label class="quiz-option">
+              <input type="radio" name="q${index}" value="${optIndex}">
+              ${option}
+            </label>
+          `;
+        });
+
+        div.innerHTML = html;
+        container.appendChild(div);
+      });
+    }
+
+    function submitQuiz() {
+      let score = 0;
+
+      quizQuestions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && parseInt(selected.value) === item.answer) {
+          score++;
+        }
+      });
+
+      const result = document.getElementById('quizResult');
+      result.style.display = 'block';
+
+      let message = '';
+
+      if (score >= 18) {
+        message = 'Hebat! Kamu sangat menguasai kata adjektif.';
+      } else if (score >= 14) {
+        message = 'Bagus! Teruskan usaha.';
+      } else if (score >= 10) {
+        message = 'Baik. Cuba ulang kaji lagi.';
+      } else {
+        message = 'Jangan putus asa. Baca nota dan cuba lagi.';
+      }
+
+      result.innerHTML = `Markah kamu: ${score} / ${quizQuestions.length}<br>${message}`;
+      speak(`Markah kamu ialah ${score} daripada ${quizQuestions.length}. ${message}`);
+    }
+
+    function resetQuiz() {
+      loadQuiz();
+      document.getElementById('quizResult').style.display = 'none';
+    }
+
+    /* DRAG GAME */
+    let draggedWord = null;
+
+    function initDragGame() {
+      document.querySelectorAll('.drag-word').forEach(word => {
+        word.addEventListener('dragstart', function() {
+          draggedWord = this;
+        });
+      });
+
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        zone.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          this.classList.add('hover');
+        });
+
+        zone.addEventListener('dragleave', function() {
+          this.classList.remove('hover');
+        });
+
+        zone.addEventListener('drop', function(e) {
+          e.preventDefault();
+          this.classList.remove('hover');
+
+          if (draggedWord) {
+            this.appendChild(draggedWord);
+            draggedWord = null;
+          }
+        });
+      });
+    }
+
+    function checkDragGame() {
+      let correct = 0;
+      const words = document.querySelectorAll('.drag-word');
+
+      words.forEach(word => {
+        const parent = word.parentElement;
+        if (parent.classList.contains('drop-zone')) {
+          if (word.dataset.type === parent.dataset.accept) {
+            correct++;
+            word.style.background = '#95d5b2';
+          } else {
+            word.style.background = '#ffccd5';
+          }
+        }
+      });
+
+      const result = document.getElementById('dragResult');
+      result.style.display = 'block';
+      result.innerHTML = `Jawapan betul: ${correct} / ${words.length}`;
+
+      if (correct === words.length) {
+        result.innerHTML += '<br>Hebat! Semua jawapan betul. 🌟';
+        speak('Hebat. Semua jawapan betul.');
+      } else {
+        result.innerHTML += '<br>Cuba semak semula perkataan yang berwarna merah.';
+        speak('Cuba semak semula perkataan yang berwarna merah.');
+      }
+    }
+
+    function resetDragGame() {
+      const wordBank = document.getElementById('wordBank');
+      document.querySelectorAll('.drag-word').forEach(word => {
+        word.style.background = '#ffd166';
+        wordBank.appendChild(word);
+      });
+      document.getElementById('dragResult').style.display = 'none';
+    }
+
+    /* CLICK WORD GAME */
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('click-word')) {
+        e.target.classList.toggle('selected');
+        if (e.target.classList.contains('selected')) {
+          e.target.style.background = '#caf0f8';
+        } else {
+          e.target.style.background = '#fff';
+        }
+      }
+    });
+
+    function checkClickWords() {
+      let correct = 0;
+      let totalAdj = 0;
+
+      document.querySelectorAll('.click-word').forEach(btn => {
+        const isAdj = btn.dataset.adj === 'true';
+        const selected = btn.classList.contains('selected');
+
+        btn.classList.remove('correct', 'wrong');
+
+        if (isAdj) totalAdj++;
+
+        if (selected && isAdj) {
+          correct++;
+          btn.classList.add('correct');
+        } else if (selected && !isAdj) {
+          btn.classList.add('wrong');
+        } else if (!selected && isAdj) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      const result = document.getElementById('clickResult');
+      result.style.display = 'block';
+      result.innerHTML = `Kata adjektif yang dijumpai dengan betul: ${correct} / ${totalAdj}`;
+
+      if (correct === totalAdj) {
+        speak('Bagus. Kamu berjaya mencari kata adjektif.');
+      } else {
+        speak('Cuba lihat semula perkataan yang dipilih.');
+      }
+    }
+
+    function resetClickWords() {
+      document.querySelectorAll('.click-word').forEach(btn => {
+        btn.classList.remove('selected', 'correct', 'wrong');
+        btn.style.background = '#fff';
+      });
+      document.getElementById('clickResult').style.display = 'none';
+    }
+
+    /* LATIHAN */
+    function checkBlanks() {
+      const answers = {
+        blank1: 'merah',
+        blank2: 'gembira',
+        blank3: 'besar',
+        blank4: 'manis',
+        blank5: 'dekat'
+      };
+
+      let score = 0;
+
+      for (let id in answers) {
+        const element = document.getElementById(id);
+        if (element.value === answers[id]) {
+          score++;
+          element.style.background = '#d8f3dc';
+        } else {
+          element.style.background = '#ffccd5';
+        }
+      }
+
+      const result = document.getElementById('blankResult');
+      result.style.display = 'block';
+      result.innerHTML = `Markah latihan: ${score} / 5`;
+
+      if (score === 5) {
+        result.innerHTML += '<br>Tahniah! Semua jawapan betul.';
+        speak('Tahniah. Semua jawapan betul.');
+      } else {
+        result.innerHTML += '<br>Cuba semak semula jawapan kamu.';
+        speak('Cuba semak semula jawapan kamu.');
+      }
+    }
+
+    function resetBlanks() {
+      for (let i = 1; i <= 5; i++) {
+        const element = document.getElementById('blank' + i);
+        element.value = '';
+        element.style.background = '#fff';
+      }
+      document.getElementById('blankResult').style.display = 'none';
+    }
+
+    function checkSentence() {
+      const sentence = document.getElementById('sentenceInput').value.toLowerCase();
+
+      const adjectives = [
+        'cantik', 'besar', 'kecil', 'merah', 'biru', 'kuning', 'hijau',
+        'bulat', 'bujur', 'panjang', 'pendek', 'gembira', 'sedih',
+        'takut', 'marah', 'manis', 'masin', 'harum', 'bising',
+        'laju', 'perlahan', 'jauh', 'dekat', 'awal', 'lewat',
+        'rajin', 'pandai', 'baik', 'tinggi', 'rendah', 'comel'
+      ];
+
+      const found = adjectives.filter(adj => sentence.includes(adj));
+
+      const result = document.getElementById('sentenceResult');
+      result.style.display = 'block';
+
+      if (sentence.trim() === '') {
+        result.innerHTML = 'Sila tulis satu ayat terlebih dahulu.';
+        speak('Sila tulis satu ayat terlebih dahulu.');
+      } else if (found.length > 0) {
+        result.innerHTML = `Bagus! Ayat kamu mengandungi kata adjektif: <strong>${found.join(', ')}</strong>`;
+        speak('Bagus. Ayat kamu mengandungi kata adjektif.');
+      } else {
+        result.innerHTML = 'Ayat kamu belum mengandungi kata adjektif yang jelas. Cuba gunakan perkataan seperti cantik, besar, merah atau gembira.';
+        speak('Ayat kamu belum mengandungi kata adjektif yang jelas. Cuba gunakan perkataan seperti cantik, besar, merah atau gembira.');
+      }
+    }
+
+    window.onload = function() {
+      loadQuiz();
+      initDragGame();
+    };
+  </script>
+
+</body>
+</html>
